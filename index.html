@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finance Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finance Tracker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1B2413">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -411,12 +419,28 @@
     .topbar{padding:12px 16px}
     .sync-pill{display:none}
     .logo{height:42px}
+    .topbar{gap:10px}
+    .brand{flex:1;min-width:0}
+    .brand p{display:none}
+    .tabs{order:3;flex:1 0 100%}
   }
 
   /* Toast and error */
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--dark-olive);padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);transition:transform .35s ease;z-index:60;font-family:Montserrat,system-ui,sans-serif;font-size:.85rem;font-weight:600}
+  .toast{position:fixed;bottom:calc(24px + var(--sab));left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--dark-olive);padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);transition:transform .35s ease;z-index:60;font-family:Montserrat,system-ui,sans-serif;font-size:.85rem;font-weight:600}
   .toast.show{transform:translateX(-50%) translateY(0)}
   #errorBox{display:none;margin:20px;padding:16px;border-radius:12px;background:rgba(224,115,109,.15);color:#F0A09B;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
+
+  /* Installed on a phone: stay clear of the status bar, notch and home bar */
+  :root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+  html{-webkit-text-size-adjust:100%}
+  .topbar{padding-top:calc(12px + var(--sat))}
+  body{padding-bottom:var(--sab)}
+  .modal-back{padding-top:calc(16px + var(--sat));padding-bottom:calc(16px + var(--sab))}
+  .modal{max-height:min(92vh,100%)}
+  @media(pointer:coarse){
+    .tabs{scrollbar-width:none}
+    input,select,textarea{font-size:16px !important} /* smaller text makes iPhones zoom in */
+  }
 </style>
 </head>
 <body>
@@ -3004,9 +3028,18 @@ function exportCSV(){
     [e.date, catNameOf(norm(e.item)), e.item, e.qty ?? '', e.unit, e.cost, e.runOut, e.runKind, e.notes || '', e.source || '',
      e.oneOff ? 'true' : 'false', e.subPay ? 'true' : 'false', e.recurring ? 'true' : 'false', e.nextDue || '', curOf(e).symbol].map(csvCell).join(','))];
   const blob = new Blob([lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const name = `finance-tracker-${todayStr()}.csv`;
+  // An iPhone Home Screen app has no downloads, so offer the share sheet
+  if(navigator.standalone && navigator.canShare){
+    const file = new File([blob], name, {type:'text/csv'});
+    if(navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).catch(err => { if(err.name !== 'AbortError') toast('Export failed: ' + err.message); });
+      return;
+    }
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `finance-tracker-${todayStr()}.csv`;
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast('CSV exported');
@@ -3584,6 +3617,8 @@ try {
   box.textContent = 'Something went wrong while starting the app:\n' + (err && err.message ? err.message : err);
   console.error(err);
 }
+// Lets the installed web app open without a connection. The Android app has its own copy.
+if('serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
