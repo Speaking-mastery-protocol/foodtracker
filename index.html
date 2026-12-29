@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tracker · Household Purchases</title>
+<title>Finance Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{background:var(--dark-olive)}
+  html{background:var(--dark-olive);scrollbar-color:var(--moss) var(--dark-olive)}
   body{
     margin:0;min-height:100vh;
     font-family:'Glacial Indifference',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -52,7 +52,7 @@
   .logo{height:50px;width:auto;display:block}
   .brand h1{font-size:1.45rem;line-height:1.1}
   .brand p{font-family:Montserrat,system-ui,sans-serif;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
-  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1}
+  .tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
   .tab{border:0;background:none;color:var(--champagne);padding:9px 14px;border-radius:999px;cursor:pointer;font-family:Montserrat,system-ui,sans-serif;font-size:.85rem;font-weight:500;white-space:nowrap;transition:all .2s;opacity:.75}
   .tab:hover{opacity:1;background:rgba(212,175,97,.08)}
   .tab.active{background:var(--gold);color:var(--dark-olive);font-weight:600;opacity:1}
@@ -423,8 +423,8 @@
 
 <header class="topbar">
   <div class="brand">
-    <img class="logo" src="logo.png" alt="Tracker logo">
-    <div><h1>Tracker</h1><p>Household purchases &amp; stock</p></div>
+    <img class="logo" src="logo.png" alt="Finance Tracker logo">
+    <div><h1>Finance Tracker</h1><p>Household purchases &amp; stock</p></div>
   </div>
   <nav class="tabs">
     <button class="tab active" data-act="tab" data-tab="dashboard">Dashboard</button>
@@ -573,22 +573,22 @@
         <div class="panel-body">
           <p class="muted small">Connect this app to your Google Sheet so every device shares the same data.</p>
           <div class="stack">
-            <label class="field">Web app URL<input id="syncUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
-            <label class="field">Secret token<input id="syncToken" type="password"></label>
+            <label class="field">Web app URL<input id="syncUrl" type="password" autocomplete="new-password" placeholder="Paste the web app URL"></label>
+            <label class="field">Secret token<input id="syncToken" type="password" autocomplete="new-password" placeholder="Paste the secret token"></label>
           </div>
           <div class="btn-row">
             <button class="btn primary" type="button" id="syncSaveBtn">Save &amp; connect</button>
             <button class="btn" type="button" id="syncNowBtn">Sync now</button>
             <button class="btn ghost" type="button" id="syncOffBtn">Disconnect</button>
           </div>
-          <p class="muted small" id="syncStatus">Not connected. Data is stored only in this browser.</p>
+          <p class="muted small" id="syncStatus">Not connected. Data is stored only on this device.</p>
         </div>
       </section>
 
       <section class="card panel" id="pn-data" data-panel="data">
         <div class="panel-head" data-act="panelopen" data-id="data"><h3>Data</h3><span class="panel-tools"></span><span class="chev">▸</span></div>
         <div class="panel-body">
-          <p class="muted small">Your data is saved in this browser. Export regularly to keep a backup.</p>
+          <p class="muted small">Your data is saved on this device. Export regularly to keep a backup.</p>
           <div class="btn-row">
             <button class="btn" data-act="export">Export CSV</button>
             <button class="btn" data-act="import">Import CSV</button>
@@ -3006,7 +3006,7 @@ function exportCSV(){
   const blob = new Blob([lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `tracker-${todayStr()}.csv`;
+  a.download = `finance-tracker-${todayStr()}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast('CSV exported');
@@ -3160,11 +3160,17 @@ async function pullNow(){
     setStatus('Sync failed: ' + err.message, 'err');
   }
 }
+// The saved URL and token are never written back into the page
+function hideCloudFields(){
+  $('syncUrl').value = '';
+  $('syncToken').value = '';
+  $('syncUrl').placeholder = cloud.url ? 'Saved and hidden' : 'Paste the web app URL';
+  $('syncToken').placeholder = cloud.token ? 'Saved and hidden' : 'Paste the secret token';
+}
 function initCloud(){
-  $('syncUrl').value = cloud.url;
-  $('syncToken').value = cloud.token;
+  hideCloudFields();
   if(cloudReady()) pullNow();
-  else setStatus('Not connected. Data is stored only in this browser.', 'off');
+  else setStatus('Not connected. Data is stored only on this device.', 'off');
 }
 
 /* ================= EVENTS ================= */
@@ -3500,12 +3506,16 @@ $('s_freq').addEventListener('change', updateSubSummary);
 $('s_mode').addEventListener('change', updateSubSummary);
 
 $('syncSaveBtn').addEventListener('click', () => {
-  const url = $('syncUrl').value.trim();
-  const token = $('syncToken').value.trim();
+  // An empty field keeps the saved value
+  const url = $('syncUrl').value.trim() || cloud.url;
+  const token = $('syncToken').value.trim() || cloud.token;
   if(!url || !token){ toast('Enter both the URL and the token'); return; }
-  cloud = { url, token, dirty:false, initialized:false };
-  pulled = false;
-  persistCloud();
+  if(url !== cloud.url || token !== cloud.token){
+    cloud = { url, token, dirty:false, initialized:false };
+    pulled = false;
+    persistCloud();
+  }
+  hideCloudFields();
   pullNow();
   toast('Connected');
 });
@@ -3517,9 +3527,8 @@ $('syncOffBtn').addEventListener('click', () => {
   cloud = { url:'', token:'', dirty:false, initialized:false };
   pulled = false;
   localStorage.removeItem(CLOUD_KEY);
-  $('syncUrl').value = '';
-  $('syncToken').value = '';
-  setStatus('Not connected. Data is stored only in this browser.', 'off');
+  hideCloudFields();
+  setStatus('Not connected. Data is stored only on this device.', 'off');
   toast('Disconnected from Google Sheets');
 });
 
