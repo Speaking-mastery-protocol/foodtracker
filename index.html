@@ -360,29 +360,20 @@
 
   /* Wizard */
   .wz{width:min(680px,100%)}
-  .wz-bar{height:4px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:4px 0 18px}
-  .wz-bar span{display:block;height:100%;background:var(--gold);transition:width .3s}
-  .wz-title{font-family:Montserrat,system-ui,sans-serif;font-weight:700;color:var(--champagne);font-size:1.05rem;margin-bottom:6px}
-  .wz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .wz-opt{text-align:left;cursor:pointer;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;color:var(--champagne);font:inherit;transition:border-color .2s,transform .2s}
-  .wz-opt:hover{border-color:var(--gold);transform:translateY(-1px)}
-  .wz-opt.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,97,.35)}
-  .wz-opt strong{display:block;font-family:Montserrat,system-ui,sans-serif;color:var(--gold);font-size:.95rem;margin-bottom:4px}
-  .wz-opt small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
-  .wz-curs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-top:8px}
-  .wz-cur{cursor:pointer;background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px 8px;color:var(--champagne);font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
-  .wz-cur:hover{border-color:var(--gold)}
-  .wz-cur.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,175,97,.35)}
-  .wz-cur-sym{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:700;color:var(--gold);line-height:1}
-  .wz-cur small{color:var(--muted)}
-  .wz .cal-cell{min-height:56px}
-  .wz .cal-grid{min-width:0}
-  .wz .cal-scroll{overflow-x:auto}
-  .qty-row{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:10px}
+  .wz-note{background:var(--surface2);border-radius:10px;padding:8px 12px;margin:12px 0;font-size:.85rem;color:var(--champagne)}
+  .wz-picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .wz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin-top:12px}
+  .wz-grid .field{min-width:0}
+  .wz-grid + .small{margin-top:6px}
+  .wz-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+  .wz-types button{cursor:pointer;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 8px;color:var(--champagne);font-family:Montserrat,system-ui,sans-serif;font-size:.82rem;font-weight:600}
+  .wz-types button.on{background:var(--gold);color:var(--dark-olive);border-color:var(--gold)}
+  .wz-ask{margin-bottom:10px}
+  #wzErr{flex-basis:100%;margin:0}
+  #wzErr:empty{display:none}
+  .wz-q .field{margin-top:12px}
+  .wz .form-foot{position:sticky;bottom:-22px;margin:12px -22px -22px;padding:12px 22px;background:var(--forest);border-top:1px solid var(--border)}
   .wz-q{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-top:12px}
-  .wz-sum{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.92rem}
-  .wz-sum div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
-  .wz-sum span:first-child{color:var(--muted)}
   .hint{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.92rem;color:var(--muted);margin-top:14px;line-height:1.7}
   .hint strong{color:var(--gold)}
   .ls-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px}
@@ -410,11 +401,9 @@
   @media(max-width:520px){
     .dash-tiles{grid-template-columns:minmax(0,1fr)}
     .row-type{min-width:0;width:100%}
-    .wz-opts{grid-template-columns:1fr}
   }
   @media(max-width:560px){
     .form-grid{grid-template-columns:1fr}
-    .qty-row{grid-template-columns:1fr}
     main{padding:16px}
     .topbar{padding:12px 16px}
     .sync-pill{display:none}
@@ -426,7 +415,7 @@
   }
 
   /* Toast and error */
-  .toast{position:fixed;bottom:calc(24px + var(--sab));left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--dark-olive);padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);transition:transform .35s ease;z-index:60;font-family:Montserrat,system-ui,sans-serif;font-size:.85rem;font-weight:600}
+  .toast{pointer-events:none;position:fixed;bottom:calc(24px + var(--sab));left:50%;transform:translateX(-50%) translateY(120px);background:var(--gold);color:var(--dark-olive);padding:12px 20px;border-radius:12px;box-shadow:var(--shadow);transition:transform .35s ease;z-index:60;font-family:Montserrat,system-ui,sans-serif;font-size:.85rem;font-weight:600}
   .toast.show{transform:translateX(-50%) translateY(0)}
   #errorBox{display:none;margin:20px;padding:16px;border-radius:12px;background:rgba(224,115,109,.15);color:#F0A09B;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
 
@@ -626,16 +615,14 @@
   </section>
 </main>
 
-<!-- Step-by-step purchase wizard -->
+<!-- Purchase form -->
 <div class="modal-back" id="wizard">
   <div class="modal card wz" role="dialog" aria-modal="true">
     <div class="modal-head">
-      <div><h2 id="wzTitle">New purchase</h2><p class="muted small" id="wzStepLbl"></p></div>
+      <div><h2 id="wzTitle">New purchase</h2></div>
       <button class="icon-btn" data-act="close" aria-label="Close">✕</button>
     </div>
-    <div class="wz-bar"><span id="wzBar"></span></div>
     <div id="wzBody"></div>
-    <p class="err" id="wzErr"></p>
     <div class="form-foot" id="wzFoot"></div>
   </div>
 </div>
@@ -763,10 +750,10 @@ const PANEL_IDS = ['prefs','cats','tiles','sections','subs','sync','data'];
 const TAB_IDS = ['dashboard','tiles','purchases','grouped','restock','settings'];
 
 const WZ_TYPES = [
-  {id:'regular', name:'Regular item', hint:'Something you restock regularly', ex:'Food, gas, coffee capsules'},
-  {id:'sub', name:'Subscription payment', hint:'Repeats on a schedule', ex:'Amazon Prime, Netflix, Spotify'},
-  {id:'oneoff', name:'One-off purchase', hint:'Bought once', ex:'Wash shoes, lunch box, dinner at a restaurant'},
-  {id:'recur', name:'Recurring purchase (not subscription)', hint:'Repeats, but is not a subscription', ex:'Rent, car payment, loan payments, haircut, laundry'}
+  {id:'regular', short:'Regular', ex:'Food, gas, coffee capsules'},
+  {id:'sub', short:'Subscription', ex:'Amazon Prime, Netflix, Spotify'},
+  {id:'oneoff', short:'One-off', ex:'Wash shoes, lunch box, dinner at a restaurant'},
+  {id:'recur', short:'Recurring', ex:'Rent, car payment, loan payments, haircut, laundry'}
 ];
 
 const DEFAULT_LAYOUT = () => ({
@@ -1218,6 +1205,8 @@ function load(){
   }
   db = { entries:[], settings:{ currencies:[{id:'c1', symbol:'$', after:false}], categories:{}, catalog:{ cats:[], itemCat:{}, items:[] }, subs:{}, dash:DEFAULT_LAYOUT() } };
   ensureSettings();
+  // Saved data is gone but the sheet is still connected: load it all again, this is not a deletion
+  cloud.base = cloud.pending = null; cloud.rev = ''; cloud.dirty = false; persistCloud();
   if(cloudReady()){ localStorage.setItem(KEY, JSON.stringify(db)); return; }
   const today = todayStr();
   SEED.forEach(([item, cost, qty, unit, days]) => {
@@ -2710,12 +2699,49 @@ function saveItem(oldKey, newName, color){
   toast('Item saved');
 }
 
-/* ================= PURCHASE WIZARD ================= */
-function wzPath(){
-  const p = ['name','cat','date','type','qty','price','notes'];
-  if(wz && (wz.type === 'sub' || wz.type === 'recur')) p.splice(p.indexOf('qty'), 1);
-  return p;
+/* ================= PURCHASE FORM ================= */
+// Unfinished purchases are kept on this device until they are saved or discarded
+const DRAFT_KEY = 'pantryLedger.drafts';
+function loadDrafts(){
+  try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY)); return d && typeof d === 'object' ? d : {}; }
+  catch(err){ return {}; }
 }
+function setDraft(key, value){
+  const d = loadDrafts();
+  if(value) d[key] = value; else delete d[key];
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch(err){ /* storage full: the form still works */ }
+}
+
+// Values to start from, taken from the last purchase with this name
+function wzDefaults(key, type){
+  const it = itemOf(key), sub = subOf(key);
+  const list = it ? it.entries : [];
+  if(!type) type = sub ? 'sub' : it ? wzTypeOf(it.latest) : 'regular';
+  const prev = latestOf(list.filter(e => wzTypeOf(e) === type));
+  const d = {
+    type, cat: catOfKey(key) || NONE, prevDate: prev ? prev.date : '',
+    qty: prev && prev.qty !== null ? String(prev.qty) : '',
+    unit: prev && prev.unit ? (UNITS.includes(prev.unit) ? prev.unit : 'other') : 'pcs',
+    cost: prev ? String(prev.cost) : '', cur: prev ? curOf(prev).id : curDefault().id, nextDue: ''
+  };
+  if(type === 'sub' && sub && Number(sub.amount) > 0){ d.cost = String(sub.amount); d.cur = curDefault().id; }
+  if(type === 'recur' && prev && prev.nextDue > prev.date) d.nextDue = wzNextDue(prev);
+  return d;
+}
+const wzTypeOf = e => e.oneOff ? 'oneoff' : e.subPay ? 'sub' : e.recurring ? 'recur' : 'regular';
+// Repeats the last gap, keeping the day of the month for monthly and yearly payments
+function wzNextDue(prev){
+  const gap = daysBetween(prev.date, prev.nextDue), months = Math.round(gap / 30.44);
+  return months > 0 && Math.abs(gap - months * 30.44) < 4 ? addMonths(prev.nextDue, months) : addDays(prev.nextDue, gap);
+}
+// Fills every field the person has not changed themselves
+function wzFill(){
+  if(wz.mode === 'edit') return;
+  const d = wzDefaults(norm(wz.item), wz.touched.type ? wz.type : '');
+  ['type','cat','qty','unit','cost','cur','nextDue'].forEach(f => { if(!wz.touched[f]) wz[f] = d[f]; });
+  wz.prevDate = d.prevDate;
+}
+
 // Restock check: the previous regular purchase needs a run-out answer
 function wzTarget(){
   if(!wz || wz.mode === 'edit' || wz.type !== 'regular') return null;
@@ -2730,188 +2756,138 @@ function wzEstFor(p){
 
 function openWizard(o = {}){
   const e = o.id ? db.entries.find(x => x.id === o.id) : null;
+  if(o.id && !e) return;
   const item = e ? e.item : (o.item || '');
-  const key = norm(item);
-  const it = item ? itemOf(key) : null;
-  const sub = subOf(key);
-  const prev = e ? null : lastRegFor(key);
-  let type = 'regular';
-  if(e) type = e.oneOff ? 'oneoff' : e.subPay ? 'sub' : e.recurring ? 'recur' : 'regular';
-  else if(o.subPay) type = 'sub';
-  else if(o.recur) type = 'recur';
-  else if(sub) type = 'sub';
-  else if(it && it.recur) type = 'recur';
-  const defCur = curDefault().id;
-  const cur = e ? curOf(e).id : defCur;
-  wz = {
-    mode: e ? 'edit' : 'add', id: e ? e.id : '', step:'name',
-    item, cat: e ? (catOfKey(key) || NONE) : (catOfKey(key) || null),
-    date: e ? e.date : (o.date || todayStr()), anchor: (e ? e.date : (o.date || todayStr())).slice(0, 8) + '01',
-    type,
-    quantifiable: e ? (e.oneOff ? e.qty !== null : true) : (o.noQty ? false : null),
-    qty: e && e.qty !== null ? String(e.qty) : '',
-    unit: e ? (e.unit || 'pcs') : (prev && prev.unit ? (UNITS.includes(prev.unit) ? prev.unit : 'other') : 'pcs'),
-    cost: e ? String(e.cost) : (o.cost !== undefined ? String(o.cost) : (sub ? String(sub.amount) : '')),
-    cur, nextDue: e ? (e.nextDue || '') : '', notes: e ? (e.notes || '') : '',
-    ranOut:'', notYet:false, estDate:'', err:''
-  };
-  wz.title = e ? 'Edit purchase' : (o.subPay || o.recur) ? `Log ${item} payment` : item ? `Restock ${item}` : 'New purchase';
-  $('wzTitle').textContent = wz.title;
+  const forced = o.subPay ? 'sub' : o.recur ? 'recur' : '';
+  const draftKey = e ? `edit:${e.id}` : `new:${norm(item)}:${forced}:${o.date || ''}`;
+  const was = e ? syncSig(e) : '';
+  const draft = loadDrafts()[draftKey];
+  // An edit is only picked up again if the purchase has not changed since
+  if(draft && draft.was === was) wz = { ...draft, restored:true };
+  else {
+    wz = {
+      mode: e ? 'edit' : 'add', id: e ? e.id : '', draftKey, was, touched:{}, item,
+      date: e ? e.date : (o.date || todayStr()), type:'regular', cat:NONE, qty:'', unit:'pcs', cost:'',
+      cur: curDefault().id, nextDue:'', notes:'', ran:'', ranOut:'', estDate:'', prevDate:''
+    };
+    if(e) Object.assign(wz, { type:wzTypeOf(e), cat:catOfKey(norm(item)) || NONE, qty:e.qty !== null ? String(e.qty) : '',
+      unit:UNITS.includes(e.unit) ? e.unit : e.unit ? 'other' : 'pcs', cost:String(e.cost), cur:curOf(e).id, nextDue:e.nextDue || '', notes:e.notes || '' });
+    else {
+      if(forced){ wz.type = forced; wz.touched.type = true; }
+      wzFill();
+    }
+    wz.title = e ? 'Edit purchase' : forced ? `Log ${item} payment` : item ? `Restock ${item}` : 'New purchase';
+  }
   $('wizard').classList.add('open');
   wzRender();
-  setTimeout(() => { const f = $('wz_item'); if(f) f.focus(); }, 50);
+  $('wizard').querySelector('.modal').scrollTop = 0;
+  if(!wz.item) setTimeout(() => { const f = $('wz_item'); if(f) f.focus(); }, 50);
 }
-function closeWizard(){ $('wizard').classList.remove('open'); wz = null; }
-
-const WZ_STEPS = {
-  name(){
-    return `<label class="field">Name of the purchase
-      <input id="wz_item" list="itemList" value="${esc(wz.item)}" maxlength="60" autocomplete="off" placeholder="e.g. Mango, Netflix, Rent"></label>
-      <p class="muted small" style="margin-top:10px">Use a name you have bought before to reuse its category and type.</p>`;
-  },
-  cat(){
-    const cats = catalog().cats.slice().sort((a, b) => byText(a.name, b.name));
-    const tile = (id, name, color, n) => `<button type="button" class="cat-tile${wz.cat === id ? ' selected' : ''}" data-act="wzcat" data-id="${esc(id)}">
-        <div class="cat-band" style="--c:${color}"></div><div class="cat-body"><h4>${esc(name)}</h4><small>${plural(n, 'item')}</small></div></button>`;
-    const counts = id => knownItems().filter(it => catOfKey(it.key) === id).length;
-    return `<p class="wz-title">Choose a category</p><p class="muted small" style="margin-bottom:12px">Tap a category to select it, then press Continue.</p>
-      <div class="cat-gallery">${cats.map(c => tile(c.id, c.name, c.color, counts(c.id))).join('')}
-      ${tile(NONE, 'Uncategorised', UNCAT_COLOR, knownItems().filter(it => !catOfKey(it.key)).length)}</div>`;
-  },
-  date(){
-    const a = parseD(wz.anchor);
-    return `<p class="wz-title">When did you buy it?</p>
-      <div class="cal-head"><button class="icon-btn" data-act="wzmonth" data-dir="-1" aria-label="Previous month">‹</button>
-        <strong>${monthLabel(a.getFullYear(), a.getMonth())}</strong>
-        <button class="btn small-btn" data-act="wztoday">Today</button>
-        <button class="icon-btn" data-act="wzmonth" data-dir="1" aria-label="Next month">›</button></div>
-      ${monthGrid(a.getFullYear(), a.getMonth(), { mondayFirst:true, act:'wzday', picked:wz.date })}
-      <p class="muted small" style="margin-top:10px">Selected: <strong style="color:var(--gold)">${fmtDate(wz.date)}</strong></p>`;
-  },
-  type(){
-    return `<p class="wz-title">What kind of purchase is it?</p>
-      <div class="wz-opts">${WZ_TYPES.map(t => `<button type="button" class="wz-opt${wz.type === t.id ? ' on' : ''}" data-act="wztype" data-id="${t.id}">
-        <strong>${esc(t.name)}</strong><small>${esc(t.hint)}</small><small style="margin-top:6px;color:var(--champagne)">e.g. ${esc(t.ex)}</small></button>`).join('')}</div>`;
-  },
-  qty(){
-    const unitOpts = UNITS.map(u => `<option ${u === wz.unit ? 'selected' : ''}>${u}</option>`).join('');
-    const qtyRow = `<div class="qty-row" style="margin-top:12px">
-        <label class="field">Quantity<input id="wz_qty" type="number" step="any" min="0" value="${esc(wz.qty)}" placeholder="e.g. 10"></label>
-        <label class="field">Unit<select id="wz_unit">${unitOpts}</select></label></div>`;
-    if(wz.type === 'regular'){
-      return `<p class="wz-title">How much did you buy?</p><p class="muted small">Used to work out the cost per unit and how long it lasts.</p>${qtyRow}`;
-    }
-    const yes = wz.quantifiable === true, no = wz.quantifiable === false;
-    return `<p class="wz-title">Is this item quantifiable?</p>
-      <div class="wz-q">
-        <p class="muted small">Examples: a pen is quantifiable (1 pen). A laptop is quantifiable (1 laptop). A McDonald's meal is not (just the total spent).</p>
-        <div class="seg-toggle" style="margin-top:12px">
-          <button type="button" class="${yes ? 'on' : ''}" data-act="wzquant" data-v="1">Yes</button>
-          <button type="button" class="${no ? 'on' : ''}" data-act="wzquant" data-v="0">No</button>
-        </div>
-        ${yes ? qtyRow : ''}
-      </div>`;
-  },
-  price(){
-    const cs = db.settings.currencies;
-    const c = curById(wz.cur);
-    let h = `<p class="wz-title">Total price</p>
-      <label class="field">Total price<input id="wz_cost" type="number" step="any" min="0" value="${esc(wz.cost)}" placeholder="0"></label>`;
-    if(wz.type === 'recur') h += `<label class="field" style="margin-top:12px">Next due date<input type="date" id="wz_nextdue" value="${esc(wz.nextDue)}"></label>`;
-    if(cs.length > 1){
-      h += `<p class="field-label">Currency</p><div class="wz-curs">${cs.map(x => `<button type="button" class="wz-cur${x.id === wz.cur ? ' on' : ''}" data-act="wzcur" data-id="${esc(x.id)}">
-        <span class="wz-cur-sym">${esc(x.symbol)}</span><small>${x.after ? 'after number' : 'in front'}</small></button>`).join('')}</div>`;
-    }
-    if(wz.type === 'regular' && Number(wz.qty) > 0 && Number(wz.cost) >= 0){
-      h += `<p class="muted small" style="margin-top:14px" id="wz_prev">${fmtMoney(Number(wz.cost) / Number(wz.qty), c)} per ${esc(wz.unit)}</p>`;
-    } else h += `<p class="muted small" style="margin-top:14px" id="wz_prev"></p>`;
-    return h;
-  },
-  notes(){
-    const cat = wz.cat === NONE ? 'Uncategorised' : (catById(wz.cat) ? catById(wz.cat).name : '—');
-    const tgt = wzTarget();
-    const qty = wz.type === 'sub' || wz.type === 'recur' || (wz.type === 'oneoff' && wz.quantifiable !== true) ? '—' : `${wz.qty || '—'} ${wz.qty ? wz.unit : ''}`;
-    const summary = `<div class="wz-sum">
-        <div><span>Name</span><span>${esc(wz.item)}</span></div>
-        <div><span>Category</span><span>${esc(cat)}</span></div>
-        <div><span>Date</span><span>${fmtDate(wz.date)}</span></div>
-        <div><span>Type</span><span>${WZ_TYPES.find(t => t.id === wz.type).name}</span></div>
-        <div><span>Quantity</span><span>${esc(qty)}</span></div>
-        <div><span>Total</span><span>${fmtMoney(Number(wz.cost) || 0, curById(wz.cur))}</span></div>
-      </div>`;
-    let restock = '';
-    if(tgt){
-      restock = `<div class="hint" style="margin-top:0">
-        <strong>${daysBetween(tgt.date, todayStr())} days</strong> passed since you last bought ${esc(wz.item)} (${fmtDate(tgt.date)}). When did you run out?
-        <label class="field" style="margin-top:10px">Ran out on<input type="date" id="wz_ranout" value="${esc(wz.ranOut)}" ${wz.notYet ? 'disabled' : ''} max="${todayStr()}"></label>
-        <label class="check" style="margin-top:10px"><input type="checkbox" id="wz_notyet" ${wz.notYet ? 'checked' : ''}> Not run out yet</label>
-        ${wz.notYet ? `<label class="field" style="margin-top:10px">Expected run-out date<input type="date" id="wz_estdate" value="${esc(wzEstFor(tgt))}"><span class="muted small">Based on your last purchase of this item.</span></label>` : ''}
-      </div>`;
-    }
-    return `<p class="wz-title">Notes and save</p>${summary}
-      <label class="field">Notes (optional)<textarea id="wz_notes" rows="2" maxlength="200">${esc(wz.notes)}</textarea></label>
-      ${restock}`;
-  }
-};
+// Closing keeps the draft. Only Discard, Delete and Save remove it.
+function closeWizard(){
+  const kept = wz && Object.keys(wz.touched).some(k => wz.touched[k] === 1);
+  $('wizard').classList.remove('open');
+  wz = null;
+  if(kept) toast('Unfinished purchase kept');
+}
+function wzDiscard(){
+  setDraft(wz.draftKey, null);
+  wz.touched = {};
+  closeWizard();
+}
+function wzTouch(field){
+  wz.touched[field] = 1;
+  const { restored, ...draft } = wz;
+  setDraft(wz.draftKey, draft);
+}
 
 function wzRender(){
   if(!wz) return;
-  const path = wzPath();
-  if(!path.includes(wz.step)) wz.step = 'name';
-  const idx = path.indexOf(wz.step), n = path.length;
-  $('wzStepLbl').textContent = `Step ${idx + 1} of ${n}`;
-  $('wzBar').style.width = ((idx + 1) / n * 100) + '%';
-  $('wzBody').innerHTML = WZ_STEPS[wz.step]();
-  $('wzErr').textContent = wz.err || '';
-  const last = idx === n - 1;
-  $('wzFoot').innerHTML = `${wz.mode === 'edit' ? '<button type="button" class="btn danger" data-act="wzdelete">Delete</button>' : ''}
-    <div class="right">
-      ${idx > 0 ? '<button type="button" class="btn" data-act="wzback">‹ Back</button>' : '<button type="button" class="btn ghost" data-act="close">Cancel</button>'}
-      <button type="button" class="btn primary" data-act="wznext">${last ? 'Save purchase' : 'Continue'}</button>
-    </div>`;
+  $('wzTitle').textContent = wz.title;
+  $('wzBody').innerHTML = `${wz.restored ? '<p class="wz-note">Picked up where you left off.</p>' : ''}
+    <label class="field">What did you buy?
+      <input id="wz_item" value="${esc(wz.item)}" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="e.g. Mango, Netflix, Rent"></label>
+    <div id="wzPicks"></div><div id="wzRest"></div>`;
+  wzRenderPicks(); wzRenderRest();
+  $('wzFoot').innerHTML = `<p class="err" id="wzErr"></p>${wz.mode === 'edit' ? '<button type="button" class="btn danger" data-act="wzdelete">Delete</button>' : ''}
+    <div class="right"><button type="button" class="btn ghost" data-act="wzdiscard">${wz.mode === 'edit' ? 'Cancel' : 'Discard'}</button>
+      <button type="button" class="btn primary" data-act="wzsave">Save purchase</button></div>`;
 }
-function wzCheck(step){
-  if(step === 'name' && !wz.item.trim()) return 'Enter the name of the purchase.';
-  if(step === 'cat' && wz.cat === null) return 'Choose a category, or Uncategorised.';
-  if(step === 'date' && (!wz.date || isNaN(parseD(wz.date)))) return 'Pick a date.';
-  if(step === 'type' && !wz.type) return 'Choose a type of purchase.';
-  if(step === 'qty'){
-    if(wz.type === 'regular' && !(Number(wz.qty) > 0)) return 'Enter a quantity above 0.';
-    if(wz.type === 'oneoff'){
-      if(wz.quantifiable === null) return 'Answer whether the item is quantifiable.';
-      if(wz.quantifiable && !(Number(wz.qty) > 0)) return 'Enter a quantity above 0.';
-    }
-  }
-  if(step === 'price'){
-    if(wz.cost.trim() === '' || !(Number(wz.cost) >= 0)) return 'Enter the total price.';
-    if(wz.type === 'recur' && !wz.nextDue) return 'Pick the next due date.';
-  }
-  if(step === 'notes'){
-    const tgt = wzTarget();
-    if(tgt){
-      if(wz.notYet){ if(!wzEstFor(tgt)) return 'Pick the expected run-out date.'; }
-      else if(!wz.ranOut) return 'Pick the date it ran out, or tick Not run out yet.';
-      else if(wz.ranOut < tgt.date) return 'The run-out date cannot be before the last purchase.';
-    }
-  }
-  return '';
+// Earlier items to tap instead of typing the whole name
+function wzRenderPicks(){
+  const q = norm(wz.item), known = wz.mode === 'edit' ? [] : knownItems();
+  const list = known.some(it => it.key === q) ? []
+    : known.filter(it => it.key.includes(q)).sort((a, b) => b.count - a.count).slice(0, 6);
+  $('wzPicks').innerHTML = list.length
+    ? `<div class="wz-picks">${list.map(it => `<button type="button" class="btn small-btn" data-act="wzpick" data-item="${esc(it.name)}">${esc(it.name)}</button>`).join('')}</div>` : '';
 }
-function wzNext(){
-  wz.err = '';
-  const err = wzCheck(wz.step);
-  if(err){ wz.err = err; wzRender(); return; }
-  const path = wzPath(), i = path.indexOf(wz.step);
-  if(i === path.length - 1){ wzSave(); return; }
-  wz.step = path[i + 1];
-  wzRender();
+function wzPerUnit(){
+  const q = Number(wz.qty), c = Number(wz.cost);
+  return q > 0 && wz.cost !== '' && c >= 0 && (wz.type === 'regular' || wz.type === 'oneoff') ? `${fmtMoney(c / q, curById(wz.cur))} per ${esc(wz.unit)}` : '';
 }
-function wzBack(){
-  const path = wzPath(), i = path.indexOf(wz.step);
-  if(i > 0){ wz.err = ''; wz.step = path[i - 1]; wzRender(); }
+function wzRenderRest(){
+  const cs = db.settings.currencies, hasQty = wz.type === 'regular' || wz.type === 'oneoff';
+  const cats = catalog().cats.slice().sort((a, b) => byText(a.name, b.name));
+  const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
+  const price = `<label class="field">Total price<input id="wz_cost" type="number" inputmode="decimal" step="any" min="0" value="${esc(wz.cost)}" placeholder="0"></label>`;
+  const qty = `<label class="field">Quantity${wz.type === 'oneoff' ? ' (optional)' : ''}<input id="wz_qty" type="number" inputmode="decimal" step="any" min="0" value="${esc(wz.qty)}" placeholder="e.g. 10"></label>
+    <label class="field">Unit<select id="wz_unit">${UNITS.map(u => opt(u, u, wz.unit)).join('')}</select></label>`;
+  const cur = cs.length > 1 ? `<label class="field">Currency<select id="wz_cur">${cs.map(c => opt(c.id, c.symbol, wz.cur)).join('')}</select></label>` : '';
+  const due = wz.type === 'recur' ? `<label class="field">Next due date<input type="date" id="wz_nextdue" value="${esc(wz.nextDue)}"></label>` : '';
+  const cat = wz.cat === SUBS_ID ? '' : `<label class="field">Category<select id="wz_cat">${cats.map(c => opt(c.id, c.name, wz.cat)).join('')}${opt(NONE, 'Uncategorised', wz.cat)}</select></label>`;
+  const tgt = wzTarget();
+  let ran = '';
+  if(tgt){
+    const b = (id, label) => `<button type="button" class="${wz.ran === id ? 'on' : ''}" data-act="wzran" data-id="${id}">${label}</button>`;
+    ran = `<div class="wz-q"><p class="wz-ask">Has your last ${esc(tgt.item)} purchase (${fmtShort(tgt.date)}) run out?</p>
+      <div class="seg-toggle">${b('today', 'Yes, today')}${b('date', 'Yes, earlier')}${b('no', 'Not yet')}</div>
+      ${wz.ran === 'date' ? `<label class="field">Ran out on<input type="date" id="wz_ranout" value="${esc(wz.ranOut)}" min="${tgt.date}" max="${todayStr()}"></label>` : ''}
+      ${wz.ran === 'no' ? `<label class="field">Expected to run out (optional)<input type="date" id="wz_estdate" value="${esc(wzEstFor(tgt))}"></label>` : ''}</div>`;
+  }
+  $('wzRest').innerHTML = `${wz.prevDate ? `<p class="wz-note">Filled in from ${fmtDate(wz.prevDate)}. Change anything that's different.</p>` : ''}
+    <div class="wz-grid">${hasQty ? qty : ''}${price}${cur}</div>
+    <p class="muted small" id="wz_prev">${wzPerUnit()}</p>
+    ${ran}
+    <p class="field-label">Type</p>
+    <div class="wz-types">${WZ_TYPES.map(t => `<button type="button" class="${wz.type === t.id ? 'on' : ''}" data-act="wztype" data-id="${t.id}">${esc(t.short)}</button>`).join('')}</div>
+    <p class="muted small" style="margin:6px 0 12px">e.g. ${esc(WZ_TYPES.find(t => t.id === wz.type).ex)}</p>
+    <div class="wz-grid">${due}<label class="field">Date<input type="date" id="wz_date" value="${esc(wz.date)}"></label>${cat}</div>
+    <label class="field" style="margin-top:12px">Notes (optional)<input id="wz_notes" maxlength="200" value="${esc(wz.notes)}"></label>`;
+}
+// Takes a typed or picked name and refills the rest of the form to match
+function wzSetItem(name){
+  wz.item = name;
+  wzFill();
+  wzTouch('item');
+  wzRenderPicks(); wzRenderRest();
+}
+
+// Returns [message, field] for the first thing that still needs an answer
+function wzCheck(){
+  if(!wz.item.trim()) return ['Enter the name of the purchase.', 'wz_item'];
+  if(wz.type === 'regular' && !(Number(wz.qty) > 0)) return ['Enter a quantity above 0.', 'wz_qty'];
+  if(wz.type === 'oneoff' && wz.qty !== '' && !(Number(wz.qty) > 0)) return ['Enter a quantity above 0, or leave it empty.', 'wz_qty'];
+  if(wz.cost.trim() === '' || !(Number(wz.cost) >= 0)) return ['Enter the total price.', 'wz_cost'];
+  const tgt = wzTarget();
+  if(tgt){
+    if(!wz.ran) return [`Choose whether the last ${tgt.item} ran out.`, ''];
+    if(wz.ran === 'date' && !wz.ranOut) return ['Pick the date it ran out.', 'wz_ranout'];
+    if(wz.ran !== 'no' && wz.ranOut < tgt.date) return ['The run-out date cannot be before the last purchase.', 'wz_ranout'];
+  }
+  if(wz.type === 'recur' && !wz.nextDue) return ['Pick the next due date.', 'wz_nextdue'];
+  if(!wz.date || isNaN(parseD(wz.date))) return ['Pick a date.', 'wz_date'];
+  return null;
 }
 function wzSave(){
-  const kind = wz.type, key = norm(wz.item.trim());
-  const noQty = kind === 'sub' || kind === 'recur' || (kind === 'oneoff' && wz.quantifiable !== true);
+  const err = wzCheck();
+  if(err){
+    $('wzErr').textContent = err[0];
+    const f = err[1] ? $(err[1]) : document.querySelector('.wz-q');
+    if(f){ f.scrollIntoView({block:'center'}); if(err[1]) f.focus({preventScroll:true}); }
+    return;
+  }
+  const kind = wz.type, key = norm(wz.item);
+  const noQty = kind === 'sub' || kind === 'recur' || wz.qty === '';
   const cur = db.settings.currencies.some(c => c.id === wz.cur) ? wz.cur : curDefault().id;
   const fields = {
     date:wz.date, item:wz.item.trim(), qty:noQty ? null : Number(wz.qty), unit:noQty ? '' : wz.unit,
@@ -2928,19 +2904,18 @@ function wzSave(){
     db.entries.push(entry);
   }
   if(tgt){
-    if(wz.notYet){ tgt.runOut = wzEstFor(tgt); tgt.runKind = 'estimated'; }
+    if(wz.ran === 'no'){ tgt.runOut = wzEstFor(tgt); tgt.runKind = tgt.runOut ? 'estimated' : ''; }
     else { tgt.runOut = wz.ranOut; tgt.runKind = 'actual'; }
   }
-  setItemCat(key, wz.cat === NONE ? '' : wz.cat);
-  const name = wz.item.trim();
-  const msg = wz.id ? 'Purchase updated' : tgt ? `Restocked ${name}` : 'Purchase added';
-  closeWizard();
+  if(wz.cat !== SUBS_ID) setItemCat(key, wz.cat === NONE ? '' : wz.cat);
+  const msg = wz.id ? 'Purchase updated' : tgt ? `Restocked ${fields.item}` : 'Purchase added';
+  wzDiscard();
   save(); renderAll();
   toast(msg);
 }
 function wzDeleteCurrent(){
   const id = wz.id;
-  closeWizard();
+  wzDiscard();
   removeEntry(id);
 }
 
@@ -3099,19 +3074,21 @@ function importCSV(file){
 
 /* ================= CLOUD SYNC (Google Sheets) ================= */
 function loadCloud(){
-  const blank = { url:'', token:'', dirty:false, initialized:false };
+  const blank = { url:'', token:'', dirty:false, initialized:false, base:null, rev:'', pending:null };
   try { return { ...blank, ...(JSON.parse(localStorage.getItem(CLOUD_KEY)) || {}) }; }
   catch(err){ return blank; }
 }
 let cloud = loadCloud();
-let pulled = false;
 let busy = false;
 let again = false;
 let editVersion = 0;
 let pushTimer;
 
 const cloudReady = () => !!(cloud.url && cloud.token);
-const persistCloud = () => localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud));
+function persistCloud(){
+  try { localStorage.setItem(CLOUD_KEY, JSON.stringify(cloud)); }
+  catch(err){ toast('Could not save. Export a CSV backup.'); }
+}
 const timeNow = () => new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
 
 function setStatus(msg, state){
@@ -3131,6 +3108,125 @@ async function fetchRemote(){
   if(!data.ok) throw new Error(data.error || 'Could not read sheet');
   return data;
 }
+/* Merging. Each phone remembers a short signature of every entry and setting as it last saw
+   them in the sheet, so it can tell its own changes from the other phone's and keep both. */
+function syncHash(str){
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for(let i = 0; i < str.length; i++){
+    const c = str.charCodeAt(i);
+    a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+}
+// Ignores key order, empty fields and numbers stored as text, which a sheet can change.
+// The category column is left out because it is worked out from the settings.
+function syncCanon(v){
+  if(Array.isArray(v)) return '[' + v.map(syncCanon).join(',') + ']';
+  if(v && typeof v === 'object') return '{' + Object.keys(v).sort()
+    .filter(k => v[k] !== '' && v[k] !== null && v[k] !== undefined && v[k] !== false)
+    .map(k => JSON.stringify(k) + ':' + syncCanon(v[k])).join(',') + '}';
+  if(typeof v === 'string'){ const s = v.trim(); return JSON.stringify(s !== '' && !isNaN(Number(s)) ? String(Number(s)) : s); }
+  return JSON.stringify(String(v));
+}
+function syncSig(v){
+  if(v && typeof v === 'object' && 'item' in v && 'cost' in v){ const { category, ...rest } = v; return syncHash(syncCanon(rest)); }
+  return syncHash(syncCanon(v));
+}
+
+// Splits the data into parts that can be merged one by one
+function syncParts(d){
+  const m = new Map(), s = d.settings, c = s.catalog || {};
+  const obj = (tag, o) => Object.keys(o || {}).forEach(k => m.set(tag + k, o[k]));
+  d.entries.forEach(e => m.set('entry/' + e.id, e));
+  obj('color/', s.categories); obj('itemcat/', c.itemCat); obj('sub/', s.subs);
+  (c.cats || []).forEach(x => m.set('cat/' + x.id, x));
+  (c.items || []).forEach(x => m.set('item/' + norm(x), x));
+  s.currencies.forEach(x => m.set('cur/' + x.id, x));
+  m.set('maincur/', s.currencies[0].id);
+  Object.keys(s).filter(k => !['categories','catalog','subs','currencies','sync'].includes(k)).forEach(k => m.set('other/' + k, s[k]));
+  return m;
+}
+function syncJoin(m){
+  const list = tag => [...m].filter(([k]) => k.startsWith(tag)).map(([, v]) => v);
+  const obj = tag => Object.fromEntries([...m].filter(([k]) => k.startsWith(tag)).map(([k, v]) => [k.slice(tag.length), v]));
+  const main = m.get('maincur/');
+  return {
+    entries: list('entry/'),
+    settings: { ...obj('other/'), categories:obj('color/'), subs:obj('sub/'),
+      catalog:{ cats:list('cat/'), itemCat:obj('itemcat/'), items:list('item/') },
+      currencies: list('cur/').sort((a, b) => (b.id === main) - (a.id === main)) }
+  };
+}
+const syncSigs = parts => Object.fromEntries([...parts].map(([k, v]) => [k, syncSig(v)]));
+const sameSigs = (a, b) => { const k = Object.keys(a); return k.length === Object.keys(b).length && k.every(x => a[x] === b[x]); };
+
+// base holds the signatures both sides started from.
+// keep: the sheet was last written by a copy that had not seen our changes, so a gap is not a deletion.
+function syncMerge(base, local, remote, { keep = false, sheetWins = false } = {}){
+  const out = new Map();
+  new Set([...remote.keys(), ...local.keys()]).forEach(k => {
+    const hasL = local.has(k), hasR = remote.has(k);
+    const L = hasL ? syncSig(local.get(k)) : undefined, R = hasR ? syncSig(remote.get(k)) : undefined, B = base[k];
+    let useLocal;
+    if(L === R) useLocal = true;
+    else if(L === B) useLocal = keep && !hasR;
+    else if(R === B) useLocal = true;
+    else useLocal = hasL && (!hasR || !sheetWins);   // changed on both: an edit beats a deletion, then this phone wins
+    if(useLocal ? hasL : hasR) out.set(k, useLocal ? local.get(k) : remote.get(k));
+  });
+  return out;
+}
+
+// Puts the sheet's data through the same clean-up as this phone's data
+function cleanRemote(data){
+  const mine = db, seen = {};
+  const entries = data.entries.map(e => {
+    if(e.id) return { ...e };
+    // A row typed straight into the sheet has no id, so every phone works out the same one
+    const h = syncSig({ ...e, id:'' });
+    seen[h] = (seen[h] || 0) + 1;
+    return { ...e, id:`row-${h}-${seen[h]}` };
+  });
+  try {
+    db = { entries, settings:JSON.parse(JSON.stringify({ ...mine.settings, ...(data.settings || {}) })) };
+    normalizeColors(); ensureSettings();
+    return db;
+  } finally { db = mine; }
+}
+// Brings the sheet's changes into this phone. Returns true if the sheet needs this phone's changes.
+function mergeRemote(data){
+  const revs = data.settings && data.settings.sync && Array.isArray(data.settings.sync.revs) ? data.settings.sync.revs : [];
+  const local = syncParts(db), remote = syncParts(cleanRemote(data));
+  // Our last save only counts as the starting point if it is really in the sheet
+  if(cloud.pending){
+    if(revs.includes(cloud.pending.rev)){ cloud.base = cloud.pending.base; cloud.rev = cloud.pending.rev; }
+    cloud.pending = null;
+  }
+  const o = { keep: !!cloud.rev && !revs.includes(cloud.rev) };
+  let base = cloud.base;
+  if(!cloud.initialized && !data.entries.length) base = {};
+  else if(!base && cloud.initialized) base = cloud.dirty ? {} : syncSigs(local);
+  else if(!base){
+    // First connection to a sheet that is in use: drop the sample items, keep real purchases
+    base = syncSigs(new Map([...local].filter(([k, v]) => k.startsWith('entry/') && v.source === 'notebook')));
+    o.sheetWins = true;
+  }
+  const merged = syncMerge(base, local, remote, o);
+  const localSigs = syncSigs(local), remoteSigs = syncSigs(remote), sigs = syncSigs(merged);
+  if(!sameSigs(sigs, localSigs)){
+    Object.assign(db, syncJoin(merged));
+    normalizeColors(); ensureSettings();
+    localStorage.setItem(KEY, JSON.stringify(db));
+    renderAll();
+  }
+  cloud.base = remoteSigs;
+  cloud.rev = revs[revs.length - 1] || '';
+  cloud.initialized = true;
+  return { push: !sameSigs(sigs, remoteSigs) || (cloud.dirty && !data.settings), revs, sigs };
+}
+
 function queuePush(){
   if(!cloudReady()) return;
   editVersion++;
@@ -3138,59 +3234,42 @@ function queuePush(){
   persistCloud();
   clearTimeout(pushTimer);
   setStatus('Unsaved changes…', 'busy');
-  pushTimer = setTimeout(pushNow, 800);
+  pushTimer = setTimeout(syncNow, 800);
 }
-async function pushNow(){
+// Every sync reads the sheet first, merges, and only then saves, so no phone overwrites another
+async function syncNow(){
   if(!cloudReady()) return;
-  if(!pulled) return pullNow();
   if(busy){ again = true; return; }
   busy = true;
-  const version = editVersion;
-  setStatus('Saving to Google Sheets…', 'busy');
+  const target = cloud;
+  setStatus('Syncing with Google Sheets…', 'busy');
   try {
-    const res = await fetch(cloud.url, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({ token:cloud.token, entries:db.entries, settings:db.settings })
-    });
-    const data = await res.json();
-    if(!data.ok) throw new Error(data.error || 'Save rejected');
+    const data = await fetchRemote();
+    if(cloud !== target) return;
+    const { push, revs, sigs } = mergeRemote(data);
+    const version = editVersion;
+    if(push){
+      const rev = uid().slice(-9);
+      cloud.pending = { rev, base:sigs };
+      cloud.dirty = true;
+      persistCloud();
+      const res = await fetch(cloud.url, {
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({ token:cloud.token, entries:db.entries, settings:{ ...db.settings, sync:{ revs:[...revs, rev].slice(-200) } } })
+      });
+      const reply = await res.json();
+      if(cloud !== target) return;
+      if(!reply.ok) throw new Error(reply.error || 'Save rejected');
+    }
     if(version === editVersion) cloud.dirty = false;
-    cloud.initialized = true;
     persistCloud();
     setStatus(cloud.dirty ? 'Unsaved changes…' : 'Synced ' + timeNow(), cloud.dirty ? 'busy' : 'ok');
   } catch(err){
-    cloud.dirty = true;
-    persistCloud();
-    setStatus('Sync failed, will retry on the next change: ' + err.message, 'err');
+    if(cloud === target) setStatus('Sync failed, will try again: ' + err.message, 'err');
   } finally {
     busy = false;
-    if(again){ again = false; pushNow(); }
-  }
-}
-async function pullNow(){
-  if(!cloudReady()) return;
-  setStatus('Loading from Google Sheets…', 'busy');
-  try {
-    const data = await fetchRemote();
-    pulled = true;
-    if(cloud.dirty) return pushNow();
-    if(!data.entries.length && !cloud.initialized && db.entries.length){
-      cloud.dirty = true;
-      persistCloud();
-      return pushNow();
-    }
-    db.entries = data.entries;
-    if(data.settings) db.settings = { ...db.settings, ...data.settings };
-    normalizeColors();
-    ensureSettings();
-    cloud.initialized = true;
-    persistCloud();
-    localStorage.setItem(KEY, JSON.stringify(db));
-    renderAll();
-    setStatus('Synced ' + timeNow(), 'ok');
-  } catch(err){
-    setStatus('Sync failed: ' + err.message, 'err');
+    if(again || cloud !== target){ again = false; syncNow(); }
   }
 }
 // The saved URL and token are never written back into the page
@@ -3202,7 +3281,7 @@ function hideCloudFields(){
 }
 function initCloud(){
   hideCloudFields();
-  if(cloudReady()) pullNow();
+  if(cloudReady()) syncNow();
   else setStatus('Not connected. Data is stored only on this device.', 'off');
 }
 
@@ -3242,16 +3321,12 @@ document.addEventListener('click', e => {
     case 'clearall': clearAll(); break;
 
     // Wizard
-    case 'wznext': wzNext(); break;
-    case 'wzback': wzBack(); break;
+    case 'wzsave': wzSave(); break;
+    case 'wzdiscard': wzDiscard(); break;
     case 'wzdelete': wzDeleteCurrent(); break;
-    case 'wzcat': wz.cat = id; wzRender(); break;
-    case 'wzmonth': { const a = parseD(wz.anchor); wz.anchor = ymd(new Date(a.getFullYear(), a.getMonth() + Number(t.dataset.dir), 1)); wzRender(); break; }
-    case 'wztoday': wz.anchor = thisMonthStart(); wz.date = todayStr(); wzRender(); break;
-    case 'wzday': wz.date = t.dataset.date; wzRender(); break;
-    case 'wztype': wz.type = id; if(!wzPath().includes(wz.step)) wz.step = 'type'; wzRender(); break;
-    case 'wzquant': wz.quantifiable = t.dataset.v === '1'; wzRender(); break;
-    case 'wzcur': wz.cur = id; wzRender(); break;
+    case 'wzpick': wzSetItem(t.dataset.item); $('wz_item').value = wz.item; break;
+    case 'wztype': wz.type = id; wz.touched.type = 1; wzFill(); wzTouch('type'); wzRenderRest(); break;
+    case 'wzran': wz.ran = id; wz.ranOut = id === 'today' ? todayStr() : ''; wzTouch('ran'); wzRenderRest(); break;
 
     // Days item lasted slider
     case 'lsunlock': ls.unlocked = !ls.unlocked; renderLasted(); break;
@@ -3487,18 +3562,10 @@ document.addEventListener('input', e => {
   }
   if(!wz) return;
   switch(t.id){
-    case 'wz_item': wz.item = t.value; break;
-    case 'wz_qty': wz.qty = t.value; break;
-    case 'wz_cost': {
-      wz.cost = t.value;
-      const p = $('wz_prev');
-      if(p){
-        const q = Number(wz.qty), c = Number(wz.cost);
-        p.textContent = wz.type === 'regular' && q > 0 && c >= 0 ? `${fmtMoney(c / q, curById(wz.cur))} per ${wz.unit}` : '';
-      }
-      break;
-    }
-    case 'wz_notes': wz.notes = t.value; break;
+    case 'wz_item': wzSetItem(t.value); break;
+    case 'wz_qty': wz.qty = t.value; wzTouch('qty'); $('wz_prev').innerHTML = wzPerUnit(); break;
+    case 'wz_cost': wz.cost = t.value; wzTouch('cost'); $('wz_prev').innerHTML = wzPerUnit(); break;
+    case 'wz_notes': wz.notes = t.value; wzTouch('notes'); break;
   }
 });
 document.addEventListener('change', e => {
@@ -3507,25 +3574,28 @@ document.addEventListener('change', e => {
   if(t.dataset && t.dataset.role === 'rowtype'){ setRowType(Number(t.dataset.row), t.value); return; }
   if(!wz) return;
   switch(t.id){
-    case 'wz_unit': wz.unit = t.value; wzRender(); break;
-    case 'wz_nextdue': wz.nextDue = t.value; break;
-    case 'wz_ranout': wz.ranOut = t.value; break;
-    case 'wz_estdate': wz.estDate = t.value; break;
-    case 'wz_notyet': wz.notYet = t.checked; wzRender(); break;
+    case 'wz_unit': wz.unit = t.value; wzTouch('unit'); $('wz_prev').innerHTML = wzPerUnit(); break;
+    case 'wz_cur': wz.cur = t.value; wzTouch('cur'); $('wz_prev').innerHTML = wzPerUnit(); break;
+    case 'wz_cat': wz.cat = t.value; wzTouch('cat'); break;
+    case 'wz_date': wz.date = t.value; wzTouch('date'); break;
+    case 'wz_nextdue': wz.nextDue = t.value; wzTouch('nextDue'); break;
+    case 'wz_ranout': wz.ranOut = t.value; wzTouch('ranOut'); break;
+    case 'wz_estdate': wz.estDate = t.value; wzTouch('estDate'); break;
   }
 });
 document.addEventListener('keydown', e => {
   if(e.key === 'Enter' && e.target && e.target.id === 'c_new'){ e.preventDefault(); createItem(); return; }
-  if(e.key === 'Enter' && e.target && e.target.id === 'wz_item'){ e.preventDefault(); wzNext(); return; }
+  if(e.key === 'Enter' && e.target && e.target.id === 'wz_item'){ e.preventDefault(); e.target.blur(); return; }
   if(e.key === 'Escape') closeModals();
 });
 
 const formOpen = () => ['wizard','lastedModal','slotModal','catModal','tileModal'].some(id => $(id).classList.contains('open'));
 document.addEventListener('visibilitychange', () => {
-  if(!document.hidden && cloudReady() && !formOpen()) pullNow();
+  if(!document.hidden && cloudReady() && !formOpen()) syncNow();
 });
+window.addEventListener('online', () => syncNow());
 setInterval(() => {
-  if(!document.hidden && cloudReady() && !formOpen() && !busy) pullNow();
+  if(!document.hidden && cloudReady() && !formOpen() && !busy) syncNow();
 }, 60000);
 
 $('search').addEventListener('input', e => { ui.search = e.target.value; renderTable(); });
@@ -3544,22 +3614,21 @@ $('syncSaveBtn').addEventListener('click', () => {
   const token = $('syncToken').value.trim() || cloud.token;
   if(!url || !token){ toast('Enter both the URL and the token'); return; }
   if(url !== cloud.url || token !== cloud.token){
-    cloud = { url, token, dirty:false, initialized:false };
-    pulled = false;
+    // What this phone last synced is kept, so changes it has not sent yet are not lost
+    cloud = { ...cloud, url, token, initialized: url === cloud.url && cloud.initialized };
     persistCloud();
   }
   hideCloudFields();
-  pullNow();
+  syncNow();
   toast('Connected');
 });
 $('syncNowBtn').addEventListener('click', () => {
   if(!cloudReady()){ toast('Connect to a sheet first'); return; }
-  pullNow();
+  syncNow();
 });
 $('syncOffBtn').addEventListener('click', () => {
-  cloud = { url:'', token:'', dirty:false, initialized:false };
-  pulled = false;
-  localStorage.removeItem(CLOUD_KEY);
+  cloud = { ...cloud, url:'', token:'', initialized:false };
+  persistCloud();
   hideCloudFields();
   setStatus('Not connected. Data is stored only on this device.', 'off');
   toast('Disconnected from Google Sheets');
